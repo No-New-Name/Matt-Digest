@@ -1,0 +1,14 @@
+{
+  "name": "News Desk",
+  "short_name": "News Desk",
+  "description": "Local-to-world news with balanced perspectives, plus a Law Watch.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#14213d",
+  "icons": [
+    {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

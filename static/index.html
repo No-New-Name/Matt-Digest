@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>News Desk</title>
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="News Desk">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+  :root{
+    --paper:#f5f2eb; --card:#fffefb; --ink:#14213d; --text:#26272b; --soft:#55575e; --muted:#8a8b90;
+    --line:#e7e1d4; --line2:#f0ebe0; --hover:#faf7f0; --shadow:0 1px 2px rgba(20,33,61,.05),0 4px 14px rgba(20,33,61,.05);
+    --law:#8a5a00; --lawbg:#fbf3e4; --accent:#6b5ca5; --warn:#b4541b; --ok:#2f7d4f; --bad:#b3261e;
+    --Left:#1f4e9c; --LeanLeft:#4f86d1; --Center:#6b5ca5; --LeanRight:#d06a55; --Right:#b3261e;
+    --Local:#2f7d4f; --Official:#4a5568; --Trade:#9a6b12; --Unrated:#8a8f98;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#111318; --card:#1a1d24; --ink:#e9ecf3; --text:#d9dce3; --soft:#b0b4bd; --muted:#868a94;
+      --line:#2b2f39; --line2:#23272f; --hover:#20242c; --shadow:none;
+      --law:#e0a94a; --lawbg:#2a2418; --accent:#a99be0;
+      --Left:#7aa7ef; --LeanLeft:#8fb6ee; --Center:#b3a6ec; --LeanRight:#f0a08e; --Right:#f07a6e;
+      --Local:#6cc596; --Official:#a8b2c2; --Trade:#e0b55a; --Unrated:#9aa0aa;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:120px}
+  body{margin:0;background:var(--paper);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:6px 12px}
+  button:disabled{opacity:.5;cursor:default}
+
+  /* ---------- top bar ---------- */
+  .top{position:sticky;top:0;z-index:10;backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px)}
+  header{background:#14213d;color:#fff;padding:12px 28px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:14px}
+  .logo{width:34px;height:34px;border-radius:8px;background:#fff;color:#14213d;display:grid;place-items:center;font:bold 21px var(--serif);flex:none;position:relative}
+  .logo::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:2px;background:#c9a227}
+  .brand h1{font:bold 21px/1.1 var(--serif);margin:0;letter-spacing:.2px}
+  .brand .loc{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;opacity:.7;white-space:nowrap}
+  .spacer{flex:1}
+  .upd{font-size:12px;opacity:.8;text-align:right;line-height:1.35}
+  .refresh{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .refresh:hover{background:rgba(255,255,255,.2)}
+  nav{display:flex;gap:2px;padding:0 22px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{border:none;border-bottom:3px solid transparent;border-radius:0;padding:12px 12px 10px;background:none;color:var(--muted);font-weight:600;white-space:nowrap;flex:none}
+  nav button.on{color:var(--ink);border-bottom-color:var(--ink)}
+  nav .count{font-size:11px;font-weight:700;background:var(--line2);color:var(--soft);border-radius:9px;padding:0 6px;margin-left:5px}
+
+  main{max-width:1200px;margin:0 auto;padding:18px 28px 80px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+  .seg button{border:none;border-radius:0;padding:6px 12px;background:none;color:var(--soft);border-right:1px solid var(--line)}
+  .seg button:last-child{border-right:none}
+  .seg button.on{background:var(--ink);color:var(--paper)}
+  .search{flex:1;min-width:180px;max-width:340px;position:relative}
+  .search input{width:100%;padding:7px 12px 7px 32px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.5}
+  .jump{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+  .jump a{font-size:12px;font-weight:600;text-decoration:none;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 11px}
+  .jump a:hover{border-color:var(--ink);color:var(--ink)}
+  .muted{color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  section.tier{margin-top:30px}
+  .tier-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .tier-head h2{font:bold 24px/1.2 var(--serif);color:var(--ink);margin:0;display:flex;align-items:center;gap:10px}
+  .num{font:700 12px var(--sans);color:var(--paper);background:var(--ink);border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;flex:none}
+  .tier-head .stats{font-size:12px;color:var(--muted)}
+  .balance{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:10px 0 5px;background:var(--line2)}
+  .legend{font-size:11px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+
+  /* ---------- story cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(350px,100%),1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-width:0}
+  .card.lead{grid-column:1/-1;padding:20px 24px 16px}
+  .card.lead h3{font-size:24px}
+  .card.lead .overview{font-size:15px}
+  .kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--muted)}
+  .meter{display:inline-flex;align-items:center;gap:6px}
+  .meter .bar{display:inline-flex;width:54px;height:6px;border-radius:3px;overflow:hidden;background:var(--line2)}
+  .meter .lbl{font-size:11px;font-weight:600}
+  .card h3{font:bold 18px/1.3 var(--serif);margin:0;color:var(--ink)}
+  .card h3 a{text-decoration:none}
+  .card h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .overview{border-left:3px solid var(--line);padding:2px 0 2px 12px;font-size:14px;color:var(--soft)}
+  .overview .lab{display:block;font-size:10px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .overview.none{font-style:italic}
+  .chips{display:flex;flex-wrap:wrap;gap:4px}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 7px;border-radius:12px;border:1px solid var(--line);font-size:11.5px;text-decoration:none;white-space:nowrap;background:var(--card);color:var(--soft);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .chip i{width:7px;height:7px;border-radius:50%;flex:none}
+  .chip:hover{border-color:var(--soft);color:var(--ink)}
+  details.framing{font-size:13px}
+  details.framing summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:12.5px;list-style:none;display:inline-flex;align-items:center;gap:5px}
+  details.framing summary::-webkit-details-marker{display:none}
+  details.framing summary::before{content:"\25B8";transition:transform .15s}
+  details.framing[open] summary::before{transform:rotate(90deg)}
+  .framing ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .framing li{padding-left:10px;border-left:3px solid}
+  .framing li a{text-decoration:none;color:var(--text)}
+  .framing li a:hover{text-decoration:underline}
+  .framing li small{display:block;font-size:11px;font-weight:600}
+  .blind{font-size:12px;color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);border-radius:6px;padding:4px 8px}
+  .more{margin-top:12px;text-align:center}
+  .more button{padding:8px 18px;font-weight:600;color:var(--ink)}
+  .empty{color:var(--muted);font-style:italic;padding:14px 0}
+
+  /* ---------- law ---------- */
+  .lawsum{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0 4px}
+  .lawsum a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;box-shadow:var(--shadow)}
+  .lawsum a:hover{border-color:var(--law)}
+  .lawsum b{display:block;font:bold 24px var(--serif);color:var(--law)}
+  .lawsum span{font-size:12px;color:var(--soft);font-weight:600}
+  .law .tier-head{border-bottom-color:var(--law)}
+  .law .tier-head h2{color:var(--law)}
+  .law .num{background:var(--law)}
+  .topic{margin:16px 0 8px;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--law);font-weight:700;display:flex;align-items:center;gap:8px}
+  .topic::after{content:"";flex:1;height:1px;background:var(--line)}
+  .row{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+  .row.bill{border-left-color:#1f6f8b}.row.regulation{border-left-color:var(--law)}
+  .row .t{font:bold 16px/1.35 var(--serif);color:var(--ink);text-decoration:none}
+  .row .t:hover{text-decoration:underline}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .badge{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--line2);color:var(--soft)}
+  .badge.bill{background:#dff0f5;color:#1f6f8b}.badge.regulation{background:var(--lawbg);color:var(--law)}
+  .pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--line2);color:var(--soft)}
+  .pill.soon{background:#fde9d6;color:#9a4a10}.pill.urgent{background:#fbd9d6;color:#a32118}
+  @media (prefers-color-scheme:dark){.badge.bill{background:#173440;color:#8fd0e6}.pill.soon{background:#3a2a17;color:#f0b37a}.pill.urgent{background:#3d1d1b;color:#f29b92}}
+  .status{font-size:12.5px;color:var(--law)}
+  .tip{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:11px 15px;font-size:13.5px;margin:10px 0}
+  .tip.warn{border-left-color:var(--warn)}
+
+  /* ---------- digests & sources ---------- */
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  .dcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .dcard h3{font:bold 18px var(--serif);margin:0 0 4px;color:var(--ink)}
+  .dcard .meta{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  iframe{width:100%;height:900px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .feedwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  table.feeds{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.feeds th,table.feeds td{padding:7px 10px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}
+  table.feeds td.err{white-space:normal;color:var(--muted)}
+  table.feeds th{font-weight:600;color:var(--soft);background:var(--hover)}
+  .ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+
+  /* ---------- loading ---------- */
+  .skel{height:150px;border-radius:12px;background:linear-gradient(90deg,var(--line2) 25%,var(--hover) 50%,var(--line2) 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+  @keyframes sh{to{background-position:-200% 0}}
+  .spin{display:inline-block;width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .9s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+
+  @media (max-width:800px){
+    html{scroll-padding-top:105px}
+    header{padding:9px 14px;padding-top:max(9px,env(safe-area-inset-top));gap:10px}
+    .logo{width:30px;height:30px;font-size:18px}
+    .brand h1{font-size:18px}
+    .upd .sub{display:none}
+    .upd{font-size:11px}
+    nav{padding:0 6px}
+    nav button{padding:11px 9px 9px;font-size:14px}
+    main{padding:12px 12px 70px}
+    .search{order:-1;max-width:none;flex-basis:100%}
+    .tier-head h2{font-size:21px}
+    .card,.card.lead{padding:14px 15px 12px}
+    .card.lead h3{font-size:20px}
+    .card h3{font-size:17px}
+    .lawsum{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .lawsum a{padding:8px 6px;text-align:center}
+    .lawsum b{font-size:19px}.lawsum span{font-size:10.5px}
+    .twocol{grid-template-columns:1fr}
+    iframe{height:75vh}
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <header>
+    <div class="logo" aria-hidden="true">N</div>
+    <div class="brand"><h1>News Desk</h1><div class="loc" id="loc">&nbsp;</div></div>
+    <div class="spacer"></div>
+    <div class="upd" id="upd">Loading…</div>
+    <button class="refresh" id="refreshBtn" title="Get the latest">&#x21bb; <span>Refresh</span></button>
+  </header>
+  <nav>
+    <button data-tab="news" class="on">Today's News</button>
+    <button data-tab="law">Law Watch<span class="count" id="lawCount" hidden></span></button>
+    <button data-tab="digest">Email Digests</button>
+    <button data-tab="sources">Sources &amp; Balance</button>
+  </nav>
+</div>
+<main>
+  <div id="tab-news"></div>
+  <div id="tab-law" class="law" hidden></div>
+  <div id="tab-digest" hidden></div>
+  <div id="tab-sources" hidden></div>
+</main>
+
+<script>
+const LEANS = ["Left","Lean Left","Center","Lean Right","Right","Local","Official","Trade","Unrated"];
+const leanVar = l => `var(--${(l||"Unrated").replace(/\s/g,"")})`;
+const TIERS = ["local","state","national","world"];
+const SHORT = {local:"Local", state:"State", national:"U.S.", world:"World"};
+const state = {tab:"news", hours:24, lawHours:168, lawTopic:"", q:"", status:null, expanded:{}, news:null, law:null};
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u||"") ? esc(u) : "#";   // never render javascript: or other schemes
+const ext = `target="_blank" rel="noopener noreferrer"`;
+function ago(ts){
+  if (!ts) return "never";
+  const s = Date.now()/1000 - ts;
+  if (s < 60) return "just now";
+  if (s < 3600) return Math.round(s/60) + " min ago";
+  if (s < 86400) return Math.round(s/3600) + " hr ago";
+  const d = Math.round(s/86400); return d + (d===1 ? " day ago" : " days ago");
+}
+function until(ts){
+  const s = ts - Date.now()/1000;
+  if (s <= 60) return "any moment";
+  return "in " + (s < 3600 ? Math.round(s/60) + " min" : Math.round(s/3600) + " hr");
+}
+const fmtDate = ts => new Date(ts*1000).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+
+// Hosted (GitHub Pages) site reads pre-built JSON; on the PC the Python server answers /api/*.
+const STATIC = !!window.STATIC_SITE;
+function staticUrl(path){
+  const u = new URL(path, "http://x"), h = u.searchParams.get("hours"), bust = "?t=" + Math.floor(Date.now()/60000);
+  if (u.pathname === "/api/news") return `data/news-${h}.json${bust}`;
+  if (u.pathname === "/api/law") return `data/law-${h}.json${bust}`;
+  if (u.pathname === "/api/status") return `data/status.json${bust}`;
+  return path;
+}
+async function api(path, opts){
+  const r = await fetch(STATIC ? staticUrl(path) : path, STATIC ? {cache:"no-store"} : opts);
+  if (!r.ok) throw new Error(r.status + " " + r.statusText);
+  return r.json();
+}
+const post = path => api(path, {method:"POST", headers:{"X-NewsDesk":"1"}});
+const previewUrl = kind => STATIC ? `${kind}.html?t=${Date.now()}` : `/preview/${kind}?t=${Date.now()}`;
+
+function matches(s){
+  if (!state.q) return true;
+  const hay = [s.headline, s.summary, s.status, ...s.outlets.map(o=>o.outlet), ...(s.framings||[]).map(f=>f.title)].join(" ").toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+// ------------------------------------------------------------------ shared bits
+function chip(o){
+  return `<a class="chip" href="${safeUrl(o.url)}" ${ext} title="${esc(o.outlet)} · ${esc(o.lean)}"><i style="background:${leanVar(o.lean)}"></i>${esc(o.outlet)}</a>`;
+}
+function meter(s){
+  const {left, center, right} = s.sides, tot = left + center + right;
+  if (!tot) return "";
+  const seg = (n, c) => n ? `<span style="width:${100*n/tot}%;background:${c}"></span>` : "";
+  const lbl = [left && `<span style="color:var(--LeanLeft)">L${left}</span>`, center && `<span style="color:var(--Center)">C${center}</span>`,
+               right && `<span style="color:var(--LeanRight)">R${right}</span>`].filter(Boolean).join(" ");
+  return `<span class="meter" title="Rated outlets covering this: left ${left}, center ${center}, right ${right}">
+    <span class="bar">${seg(left,"var(--LeanLeft)")}${seg(center,"var(--Center)")}${seg(right,"var(--LeanRight)")}</span><span class="lbl">${lbl}</span></span>`;
+}
+function overview(s){
+  if (s.summary) return `<div class="overview"><span class="lab">Overview${s.summary_from ? " · via " + esc(s.summary_from) : ""}</span>${esc(s.summary)}</div>`;
+  return `<div class="overview none">No summary from the publisher${(s.framings||[]).length ? " — compare how outlets headlined it below" : ""}.</div>`;
+}
+function framing(s, openIfNoSummary){
+  const f = s.framings || [];
+  if (!f.length) return "";
+  const open = openIfNoSummary && !s.summary ? "open" : "";
+  return `<details class="framing" ${open}><summary>Compare ${f.length + 1} headlines</summary><ul>
+    ${f.map(x=>`<li style="border-color:${leanVar(x.lean)}"><small style="color:${leanVar(x.lean)}">${esc(x.outlet)} · ${esc(x.lean)}</small><a href="${safeUrl(x.url)}" ${ext}>${esc(x.title)}</a></li>`).join("")}
+  </ul></details>`;
+}
+function storyCard(s, lead){
+  const n = s.outlets.length;
+  return `<article class="card ${lead ? "lead" : ""}">
+    <div class="kicker"><span>${ago(s.published)}</span><span class="dot"></span><span>${n} source${n===1?"":"s"}</span>${meter(s) ? `<span class="dot"></span>${meter(s)}` : ""}</div>
+    <h3><a href="${safeUrl(s.url)}" ${ext}>${esc(s.headline)}</a></h3>
+    ${overview(s)}
+    ${framing(s, lead)}
+    <div class="chips">${s.outlets.slice(0, lead ? 14 : 8).map(chip).join("")}${n > (lead ? 14 : 8) ? `<span class="chip">+${n-(lead?14:8)} more</span>` : ""}</div>
+    ${s.blindspot ? `<div class="blind">⚠ ${esc(s.blindspot)} — worth looking for other perspectives.</div>` : ""}
+  </article>`;
+}
+function balanceBar(b){
+  const total = LEANS.reduce((a,l)=>a+(b.counts[l]||0),0) || 1;
+  return `<div class="balance">${LEANS.filter(l=>b.counts[l]).map(l=>`<div title="${l}: ${b.counts[l]}" style="width:${100*b.counts[l]/total}%;background:${leanVar(l)}"></div>`).join("")}</div>
+    <div class="legend">${LEANS.filter(l=>b.counts[l]).map(l=>`<span><i style="background:${leanVar(l)}"></i>${l} ${b.counts[l]}</span>`).join("")}</div>`;
+}
+const searchBox = ph => `<label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input type="search" id="q" placeholder="${ph}" value="${esc(state.q)}" autocomplete="off"></label>`;
+function wireSearch(el, rerender){
+  const q = el.querySelector("#q"); if (!q) return;
+  q.oninput = () => { state.q = q.value.trim(); clearTimeout(q._t); q._t = setTimeout(()=>{ rerender(true); }, 150); };
+}
+function restoreFocus(had){
+  if (!had) return; const q = document.getElementById("q");
+  if (q){ q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+}
+const skeleton = n => `<div class="grid" style="margin-top:20px">${Array.from({length:n},()=>`<div class="skel"></div>`).join("")}</div>`;
+const errorBox = e => `<div class="tip warn">Couldn't load this right now (${esc(e.message)}). It will retry automatically.</div>`;
+
+// ------------------------------------------------------------------ NEWS
+async function renderNews(fromSearch){
+  const el = document.getElementById("tab-news");
+  const ranges = [[24,"24 hours"],[72,"3 days"],[168,"7 days"]];
+  const labels = (state.status && state.status.tier_labels) || {};
+  const head = `<div class="toolbar"><span class="seg">${ranges.map(([h,l])=>`<button data-h="${h}" class="${state.hours===h?"on":""}">${l}</button>`).join("")}</span>
+     ${searchBox("Search stories, outlets…")}</div>
+     <div class="jump">${TIERS.map((t,i)=>`<a href="#sec-${t}">${i+1}. ${esc(labels[t] ? labels[t].replace(/^Local — /,"") : SHORT[t])}</a>`).join("")}</div>`;
+  const hadFocus = document.activeElement && document.activeElement.id === "q";
+  if (!fromSearch){
+    if (!state.news || state.news.hours !== state.hours) el.innerHTML = head + skeleton(4);
+    try { state.news = {hours: state.hours, data: await api("/api/news?hours=" + state.hours)}; }
+    catch(e){ el.innerHTML = head + errorBox(e); return; }
+  }
+  const data = state.news.data;
+  el.innerHTML = head + TIERS.map((t,i)=>{
+    const v = data[t], key = "news-"+t;
+    const stories = v.stories.filter(matches);
+    const lim = state.q ? 40 : (state.expanded[key] ? 40 : 13);
+    const outlets = Object.values(v.balance.outlets).reduce((a,x)=>a+x.length,0);
+    return `<section class="tier" id="sec-${t}">
+      <div class="tier-head"><h2><span class="num">${i+1}</span>${esc(labels[t]||t)}</h2>
+        <span class="stats">${v.story_count} stories · ${v.article_count} articles · ${outlets} outlets</span></div>
+      ${balanceBar(v.balance)}
+      ${stories.length ? `<div class="grid">${stories.slice(0,lim).map((s,j)=>storyCard(s, j===0 && !state.q)).join("")}</div>`
+                       : `<div class="empty">${state.q ? "No matching stories." : "No stories in this window yet."}</div>`}
+      ${!state.q && stories.length > 13 ? `<div class="more"><button data-expand="${key}">${state.expanded[key] ? "Show fewer" : `Show ${Math.min(40,stories.length)-13} more stories`}</button></div>` : ""}
+    </section>`;
+  }).join("");
+  el.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{state.hours=+b.dataset.h; renderNews();});
+  el.querySelectorAll("[data-expand]").forEach(b=>b.onclick=()=>{state.expanded[b.dataset.expand]=!state.expanded[b.dataset.expand]; renderNews(true);});
+  wireSearch(el, renderNews); restoreFocus(hadFocus);
+}
+
+// ------------------------------------------------------------------ LAW
+function deadlines(status){
+  const out = [], now = Date.now();
+  const add = (re, label) => { const m = (status||"").match(re); if (!m) return;
+    const d = new Date(m[1] + "T12:00:00"), days = Math.round((d - now)/86400000);
+    const when = d.toLocaleDateString([], {month:"short", day:"numeric"});
+    if (days < 0) out.push(`<span class="pill">${label.past} ${when}</span>`);
+    else out.push(`<span class="pill ${days<=3?"urgent":days<=14?"soon":""}">${label.future} ${days===0?"today":days===1?"tomorrow":`in ${days} days`} · ${when}</span>`);
+  };
+  add(/comments due (\d{4}-\d{2}-\d{2})/, {future:"Comments close", past:"Comments closed"});
+  add(/effective (\d{4}-\d{2}-\d{2})/, {future:"Takes effect", past:"In effect since"});
+  return out.join("");
+}
+function lawRow(s){
+  const kindLabel = {bill:"Bill", regulation: /proposed/i.test(s.status) ? "Proposed rule" : "Final rule", article:"News"}[s.kind] || s.kind;
+  const status = s.kind === "regulation" ? "" : s.status;   // rule status is shown as deadline pills
+  return `<div class="row ${esc(s.kind)}">
+    <div class="badges"><span class="badge ${esc(s.kind)}">${kindLabel}</span>${deadlines(s.status)}<span class="muted" style="font-size:12px">${fmtDate(s.published)}</span></div>
+    <a class="t" href="${safeUrl(s.url)}" ${ext}>${esc(s.headline)}</a>
+    ${status ? `<div class="status">${esc(status)}</div>` : ""}
+    ${s.summary ? `<div class="overview"><span class="lab">Overview${s.summary_from ? " · via " + esc(s.summary_from) : ""}</span>${esc(s.summary)}</div>` : ""}
+    ${framing(s, false)}
+    <div class="chips">${s.outlets.slice(0,6).map(chip).join("")}</div>
+  </div>`;
+}
+async function renderLaw(fromSearch){
+  const el = document.getElementById("tab-law");
+  const topics = [["","All"],["employment","Employment"],["construction","Construction"],["insurance","Insurance"]];
+  const ranges = [[24,"24 hr"],[168,"7 days"],[720,"30 days"],[1080,"45 days"]];
+  const head = `<div class="toolbar">
+      <span class="seg">${topics.map(([k,l])=>`<button data-t="${k}" class="${state.lawTopic===k?"on":""}">${l}</button>`).join("")}</span>
+      <span class="seg">${ranges.map(([h,l])=>`<button data-h="${h}" class="${state.lawHours===h?"on":""}">${l}</button>`).join("")}</span>
+      ${searchBox("Search laws, rules, agencies…")}
+    </div>`;
+  const hadFocus = document.activeElement && document.activeElement.id === "q";
+  if (!fromSearch){
+    if (!state.law || state.law.hours !== state.lawHours) el.innerHTML = head + skeleton(3);
+    try { state.law = {hours: state.lawHours, data: await api(`/api/law?hours=${state.lawHours}`)}; }
+    catch(e){ el.innerHTML = head + errorBox(e); return; }
+  }
+  const data = state.law.data.map(j => {
+    const topicsF = j.topics.filter(g => !state.lawTopic || g.topic === state.lawTopic)
+                            .map(g => ({...g, entries: g.entries.filter(matches)}));
+    return {...j, topics: topicsF, count: topicsF.reduce((a,g)=>a+g.entries.length,0)};
+  });
+  const tip = state.status && !state.status.legiscan ? `<div class="tip"><b>Want official bill tracking too?</b> Add a free <a href="https://legiscan.com/legiscan" ${ext}>LegiScan API key</a> to also follow each bill's status in each legislature. Law Watch currently uses official federal rules from the Federal Register, plus legal and trade press and news searches.</div>` : "";
+  el.innerHTML = head + `<div class="lawsum">${data.map(j=>`<a href="#law-${j.code}"><b>${j.count}</b><span>${esc(j.label)}</span></a>`).join("")}</div>` +
+    data.map((j,i)=>`<section class="tier" id="law-${j.code}">
+      <div class="tier-head"><h2><span class="num">${i+1}</span>${esc(j.label)}</h2><span class="stats">${j.count} item${j.count===1?"":"s"}</span></div>
+      ${j.count ? j.topics.filter(g=>g.entries.length).map(g=>`<div class="topic">${esc(g.label)} · ${g.entries.length}</div>${g.entries.map(lawRow).join("")}`).join("")
+                : `<div class="empty">${state.q ? "No matches." : "Nothing new in this window."}</div>`}
+    </section>`).join("") + tip;
+  el.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{state.lawTopic=b.dataset.t; renderLaw(true);});
+  el.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{state.lawHours=+b.dataset.h; renderLaw();});
+  wireSearch(el, renderLaw); restoreFocus(hadFocus);
+}
+
+// ------------------------------------------------------------------ DIGEST
+function renderDigest(){
+  const s = state.status, el = document.getElementById("tab-digest");
+  if (!s) return;
+  const d = s.daily, w = s.weekly;
+  const sendBtn = k => STATIC ? "" : `<button data-send="${k}" ${s.email_configured?"":"disabled"}>Send now</button>`;
+  const setup = STATIC
+    ? `<div class="tip warn"><b>Email isn't set up yet.</b> On GitHub, open the repository's <b>Settings → Secrets and variables → Actions</b> and add <code>SMTP_USER</code>, <code>SMTP_PASSWORD</code> and <code>EMAIL_TO</code>. The previews below work either way.</div>`
+    : `<div class="tip warn"><b>Email isn't set up yet.</b> Put <code>smtp_user</code>, <code>smtp_password</code> (a Google <a href="https://myaccount.google.com/apppasswords" ${ext}>App Password</a>) and <code>to</code> in <code>config.local.json</code>. The previews below work either way.</div>`;
+  el.innerHTML = `
+    ${s.email_configured ? `<div class="tip">✓ Emails are sent automatically${s.email_to.length ? ` to <b>${s.email_to.map(esc).join(", ")}</b>` : ""}.</div>` : setup}
+    ${s.last_error ? `<div class="tip warn">${esc(s.last_error)}</div>` : ""}
+    <div class="twocol">
+      <div class="dcard"><h3>Morning Briefing</h3>
+        <div class="meta">${d.enabled ? `Every day at ${esc(d.time)} Central · covers the last ${d.lookback_hours||24} hours` : "Turned off"}<br>Last sent: ${ago(s.last_daily_sent)}</div>
+        <button data-prev="daily">Preview</button> ${sendBtn("daily")}</div>
+      <div class="dcard"><h3>Week in Review</h3>
+        <div class="meta">${w.enabled ? `${esc(w.day)}s at ${esc(w.time)} Central · covers the previous 7 days` : "Turned off"}<br>Last sent: ${ago(s.last_weekly_sent)}</div>
+        <button data-prev="weekly">Preview</button> ${sendBtn("weekly")}</div>
+    </div>
+    <p id="sendMsg" class="muted"></p>
+    <iframe id="prev" title="Email preview" src="${previewUrl("daily")}"></iframe>`;
+  el.querySelectorAll("[data-prev]").forEach(b=>b.onclick=()=>{document.getElementById("prev").src=previewUrl(b.dataset.prev);});
+  el.querySelectorAll("[data-send]").forEach(b=>b.onclick=async()=>{
+    const m = document.getElementById("sendMsg"); b.disabled = true; m.textContent = "Sending…";
+    try { const r = await post("/api/send?kind=" + b.dataset.send); m.textContent = r.ok ? "Sent! Check your inbox." : "Couldn't send: " + r.error; }
+    catch(e){ m.textContent = "Couldn't send: " + e.message; }
+    b.disabled = false;
+  });
+}
+
+// ------------------------------------------------------------------ SOURCES
+function renderSources(){
+  const s = state.status, el = document.getElementById("tab-sources");
+  if (!s) return;
+  const ok = s.feeds.filter(f=>f.ok).length;
+  const feeds = [...s.feeds].sort((a,b)=>a.ok-b.ok);
+  el.innerHTML = `
+    <div class="tip"><b>How balance works.</b> Each source has an approximate perspective label, based on public media-bias ratings
+    (AllSides / Ad Fontes style): ${["Left","Lean Left","Center","Lean Right","Right","Local","Official","Trade"].map(l=>`<span style="color:${leanVar(l)};font-weight:600">${l}</span>`).join(", ")}.
+    Articles about the same event are grouped into one story, so you can open the left, center and right versions side by side.
+    Stories covered across the spectrum rank higher, and one-sided stories get a ⚠ note. The main headline and the overview
+    come from a Center or local source when one is available. To add, remove or re-rate sources, edit <code>feeds.json</code>.</div>
+    <p class="muted">${ok} of ${s.feeds.length} sources responded on the last update${s.last_summary ? ` · ${s.last_summary.new_items} new items in ${s.last_summary.seconds}s` : ""}.</p>
+    <div class="feedwrap"><table class="feeds"><tr><th></th><th>Source</th><th>Section</th><th>Items</th><th>New</th><th>Checked</th><th>Problem</th></tr>
+    ${feeds.map(f=>`<tr><td class="${f.ok?"ok":"bad"}">${f.ok?"✓":"✗"}</td><td>${esc(f.name)}</td><td>${esc(f.section)} · ${esc(f.tier)}</td>
+       <td>${f.count}</td><td>${f.new_count}</td><td>${ago(f.checked)}</td><td class="err">${esc(f.error)}</td></tr>`).join("")}
+    </table></div>`;
+}
+
+// ------------------------------------------------------------------ shell
+async function loadStatus(){
+  try { state.status = await api("/api/status"); } catch(e){ document.getElementById("upd").textContent = "Offline"; return state.status; }
+  const s = state.status, btn = document.getElementById("refreshBtn");
+  document.getElementById("loc").textContent = `${s.location.city}, ${s.location.state_abbr}`;
+  if (STATIC){
+    btn.querySelector("span").textContent = "Reload";
+    document.getElementById("upd").innerHTML = `Updated ${ago(s.last_refresh)}<span class="sub"><br>New stories about every 30 min</span>`;
+    return s;
+  }
+  btn.disabled = s.refreshing;
+  btn.innerHTML = s.refreshing ? `<span class="spin"></span> <span>Updating…</span>` : `&#x21bb; <span>Refresh</span>`;
+  document.getElementById("upd").innerHTML = `Updated ${ago(s.last_refresh)}<span class="sub"><br>Next update ${s.next_refresh ? until(s.next_refresh) : "any moment"}</span>`;
+  return s;
+}
+function render(){ ({news:renderNews, law:renderLaw, digest:renderDigest, sources:renderSources})[state.tab](); }
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  state.tab = b.dataset.tab; state.q = "";
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on", x===b));
+  ["news","law","digest","sources"].forEach(t=>document.getElementById("tab-"+t).hidden = t!==state.tab);
+  window.scrollTo({top:0}); render();
+});
+document.getElementById("refreshBtn").onclick = async ()=>{
+  if (STATIC){ state.news = state.law = null; await loadStatus(); lastSeen = state.status && state.status.last_refresh; render(); return; }
+  await post("/api/refresh"); await loadStatus();
+  const before = state.status.last_refresh;
+  const poll = setInterval(async ()=>{
+    const s = await loadStatus();
+    if (s && !s.refreshing && s.last_refresh !== before){ clearInterval(poll); state.news = state.law = null; render(); }
+  }, 3000);
+};
+let lastSeen = 0;
+async function tick(){
+  const s = await loadStatus();
+  if (s && s.last_refresh !== lastSeen){
+    lastSeen = s.last_refresh;
+    if (state.tab === "news" || state.tab === "law") render(); else state.news = state.law = null;
+  }
+}
+(async ()=>{
+  await loadStatus(); lastSeen = state.status ? state.status.last_refresh : 0; render();
+  if (!STATIC && state.status && !state.status.last_refresh) post("/api/refresh");
+  // law item count badge on the tab
+  api("/api/law?hours=24").then(d=>{ const n = d.reduce((a,j)=>a+j.count,0); const c = document.getElementById("lawCount");
+    if (n){ c.textContent = n; c.hidden = false; c.title = n + " in the last 24 hours"; } }).catch(()=>{});
+  setInterval(tick, 60000);
+  document.addEventListener("visibilitychange", ()=>{ if (!document.hidden) tick(); });  // phone: catch up when reopened
+})();
+</script>
+</body>
+</html>

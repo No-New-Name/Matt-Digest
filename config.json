@@ -1,0 +1,54 @@
+{
+  "location": {
+    "city": "New Orleans",
+    "state": "Louisiana",
+    "state_abbr": "LA"
+  },
+
+  "server": {
+    "port": 8765
+  },
+
+  "refresh_minutes": 60,
+
+  "site_url": "",
+  "_site_url_help": "Web address of your dashboard, linked from the emails. Filled in automatically on GitHub.",
+
+  "email": {
+    "_help": "Leave these blank here - this file is public on GitHub. Online, set the SMTP_USER, SMTP_PASSWORD and EMAIL_TO repository secrets. On a PC, put them in config.local.json (never uploaded). Gmail needs a 16-character App Password, not your normal password.",
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "smtp_user": "",
+    "smtp_password": "",
+    "from_name": "News Desk",
+    "to": []
+  },
+
+  "daily_digest": {
+    "_help": "The morning briefing: news from the last 24 hours plus Law Watch changes.",
+    "enabled": true,
+    "time": "06:30",
+    "lookback_hours": 24,
+    "stories_per_section": 6,
+    "send_late_hours": 6
+  },
+
+  "weekly_digest": {
+    "_help": "Week-in-review sent one morning a week, covering the previous 7 days.",
+    "enabled": true,
+    "day": "Monday",
+    "time": "07:00",
+    "stories_per_section": 10,
+    "send_late_hours": 12
+  },
+
+  "law_lookback_days": 45,
+  "legiscan_api_key": "",
+  "legiscan_refresh_hours": 6,
+
+  "max_items_per_feed": 40,
+  "retention_days": {
+    "news": 30,
+    "law": 365
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "_help": "Edit freely. Each feed: name, url (RSS/Atom) or gnews (a Google News search), and lean. Set \"enabled\": false to turn one off. Lean ratings are approximations based on public media-bias ratings (e.g. AllSides, Ad Fontes) - adjust to taste.",
+
+  "news": {
+    "local": [
+      {"name": "WWL-TV", "url": "https://www.wwltv.com/feeds/syndication/rss/news/local", "lean": "Local"},
+      {"name": "WDSU", "url": "https://www.wdsu.com/topstories-rss", "lean": "Local"},
+      {"name": "FOX 8 WVUE", "url": "https://www.fox8live.com/arc/outboundfeeds/rss/?outputType=xml", "lean": "Local"},
+      {"name": "WGNO", "url": "https://wgno.com/feed/", "lean": "Local"},
+      {"name": "NOLA.com", "url": "https://www.nola.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc", "lean": "Local"},
+      {"name": "The Lens", "url": "https://thelensnola.org/feed/", "lean": "Lean Left"},
+      {"name": "Verite News", "url": "https://veritenews.org/feed/", "lean": "Lean Left"},
+      {"name": "Biz New Orleans", "url": "https://www.bizneworleans.com/feed/", "lean": "Local"},
+      {"name": "Google News: New Orleans", "gnews": "\"New Orleans\" when:2d"},
+      {"name": "Google News: Metro parishes", "gnews": "(Metairie OR Kenner OR \"Jefferson Parish\" OR \"St. Tammany\" OR \"St. Bernard Parish\" OR Slidell) when:2d"}
+    ],
+    "state": [
+      {"name": "Louisiana Illuminator", "url": "https://lailluminator.com/feed/", "lean": "Lean Left"},
+      {"name": "The Center Square (LA)", "url": "https://www.thecentersquare.com/search/?f=rss&t=article&c=louisiana&l=50&s=start_time&sd=desc", "lean": "Lean Right"},
+      {"name": "The Advocate", "enabled": false, "url": "https://www.theadvocate.com/search/?f=rss&t=article&c=news&l=50&s=start_time&sd=desc", "lean": "Local"},
+      {"name": "Louisiana Radio Network", "url": "https://louisianaradionetwork.com/feed/", "lean": "Center"},
+      {"name": "The Hayride", "url": "https://thehayride.com/feed/", "lean": "Right"},
+      {"name": "WAFB (Baton Rouge)", "url": "https://www.wafb.com/arc/outboundfeeds/rss/?outputType=xml", "lean": "Local", "require_keywords": ["louisiana", "statewide", "legislat", "lawmakers", "governor", "landry", " state ", "state's", " la. "]},
+      {"name": "KPLC (Lake Charles)", "url": "https://www.kplctv.com/arc/outboundfeeds/rss/?outputType=xml", "lean": "Local", "require_keywords": ["louisiana", "statewide", "legislat", "lawmakers", "governor", "landry", " state ", "state's", " la. "]},
+      {"name": "KSLA (Shreveport)", "url": "https://www.ksla.com/arc/outboundfeeds/rss/?outputType=xml", "lean": "Local", "require_keywords": ["louisiana", "statewide", "legislat", "lawmakers", "governor", "landry", " state ", "state's", " la. "]},
+      {"name": "KLFY (Lafayette)", "url": "https://www.klfy.com/feed/", "lean": "Local", "require_keywords": ["louisiana", "statewide", "legislat", "lawmakers", "governor", "landry", " state ", "state's", " la. "]},
+      {"name": "Google News: Louisiana politics", "gnews": "Louisiana (legislature OR governor OR Landry OR lawmakers OR statewide OR \"state of Louisiana\") when:2d"},
+      {"name": "Google News: Louisiana", "gnews": "Louisiana when:1d"}
+    ],
+    "national": [
+      {"name": "AP (via Google News)", "gnews": "site:apnews.com when:1d"},
+      {"name": "Reuters (via Google News)", "gnews": "site:reuters.com when:1d"},
+      {"name": "NPR", "url": "https://feeds.npr.org/1003/rss.xml", "lean": "Lean Left"},
+      {"name": "CBS News", "url": "https://www.cbsnews.com/latest/rss/us", "lean": "Lean Left"},
+      {"name": "ABC News", "url": "https://abcnews.go.com/abcnews/usheadlines", "lean": "Lean Left"},
+      {"name": "Politico", "url": "https://rss.politico.com/politics-news.xml", "lean": "Lean Left"},
+      {"name": "The Guardian US", "url": "https://www.theguardian.com/us-news/rss", "lean": "Lean Left"},
+      {"name": "HuffPost", "enabled": false, "url": "https://www.huffpost.com/section/front-page/feed", "lean": "Left"},
+      {"name": "The Hill", "url": "https://thehill.com/news/feed/", "lean": "Center"},
+      {"name": "NewsNation", "url": "https://www.newsnationnow.com/feed/", "lean": "Center"},
+      {"name": "Christian Science Monitor", "url": "https://rss.csmonitor.com/feeds/usa", "lean": "Center"},
+      {"name": "Wall Street Journal", "url": "https://feeds.content.dowjones.io/public/rss/RSSUSnews", "lean": "Center"},
+      {"name": "New York Post", "url": "https://nypost.com/us-news/feed/", "lean": "Lean Right"},
+      {"name": "Washington Times", "url": "https://www.washingtontimes.com/rss/headlines/news/national/", "lean": "Lean Right"},
+      {"name": "Washington Examiner", "url": "https://www.washingtonexaminer.com/feed/", "lean": "Lean Right"},
+      {"name": "Reason", "url": "https://reason.com/latest/feed/", "lean": "Lean Right"},
+      {"name": "Fox News", "url": "https://moxie.foxnews.com/google-publisher/us.xml", "lean": "Right"},
+      {"name": "Fox News Politics", "url": "https://moxie.foxnews.com/google-publisher/politics.xml", "lean": "Right"},
+      {"name": "Newsmax", "url": "https://www.newsmax.com/rss/Newsfront/16/", "lean": "Right"},
+      {"name": "Daily Wire", "url": "https://www.dailywire.com/feeds/rss.xml", "lean": "Right"},
+      {"name": "Google News: U.S.", "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en"}
+    ],
+    "world": [
+      {"name": "Reuters World (via Google News)", "gnews": "site:reuters.com/world when:1d"},
+      {"name": "BBC World", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "lean": "Center"},
+      {"name": "Deutsche Welle", "url": "https://rss.dw.com/rdf/rss-en-world", "lean": "Center"},
+      {"name": "France 24", "url": "https://www.france24.com/en/rss", "lean": "Center"},
+      {"name": "Christian Science Monitor World", "url": "https://rss.csmonitor.com/feeds/world", "lean": "Center"},
+      {"name": "WSJ World", "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews", "lean": "Center"},
+      {"name": "Japan Times", "url": "https://www.japantimes.co.jp/feed/", "lean": "Center"},
+      {"name": "NPR World", "url": "https://feeds.npr.org/1004/rss.xml", "lean": "Lean Left"},
+      {"name": "The Guardian World", "url": "https://www.theguardian.com/world/rss", "lean": "Lean Left"},
+      {"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "lean": "Lean Left"},
+      {"name": "Washington Times World", "url": "https://www.washingtontimes.com/rss/headlines/news/world/", "lean": "Lean Right"},
+      {"name": "New York Post World", "url": "https://nypost.com/world-news/feed/", "lean": "Lean Right"},
+      {"name": "Fox News World", "url": "https://moxie.foxnews.com/google-publisher/world.xml", "lean": "Right"},
+      {"name": "Google News: World", "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en"}
+    ]
+  },
+
+  "law": {
+    "_help": "Law Watch sources. google_news_queries: one search per jurisdiction+topic. trade_feeds: industry press, auto-filtered to legal/regulatory stories and tagged by state. federal_register: official federal rules. legiscan_queries: used only if you add a free LegiScan API key in config.json.",
+
+    "google_news_queries": {
+      "LA": {
+        "employment": "Louisiana (employment OR employers OR workers OR wage OR \"workers' compensation\" OR \"non-compete\") (law OR bill OR legislature OR rule OR ruling) when:7d",
+        "construction": "Louisiana (construction OR contractors OR \"building code\" OR \"public works\") (law OR bill OR legislature OR rule OR ruling OR permit) when:7d",
+        "insurance": "Louisiana insurance (law OR bill OR legislature OR commissioner OR rates OR rule OR Temple OR fortified) when:7d"
+      },
+      "US": {
+        "employment": "(NLRB OR EEOC OR \"Department of Labor\" OR OSHA OR Congress OR \"Supreme Court\") (employer OR employers OR employment OR overtime OR wage OR workers OR \"non-compete\") (rule OR regulation OR bill OR ruling OR law OR \"final rule\") when:7d",
+        "construction": "(federal OR Congress OR OSHA OR \"Davis-Bacon\" OR \"federal contractors\" OR \"Buy America\") (construction OR contractors OR \"construction industry\") (rule OR regulation OR bill OR law OR ruling OR \"executive order\") when:7d",
+        "insurance": "(Congress OR federal OR NFIP OR \"flood insurance\" OR \"Federal Insurance Office\" OR NAIC OR FEMA) insurance (bill OR rule OR regulation OR law OR reauthorization OR ruling) when:7d"
+      },
+      "TN": {
+        "employment": "Tennessee (employment OR employers OR workers OR wage OR \"workers' compensation\" OR \"non-compete\") (law OR bill OR legislature OR rule OR ruling) when:7d",
+        "construction": "Tennessee (construction OR contractors OR \"building code\" OR \"public works\") (law OR bill OR legislature OR rule OR ruling OR permit) when:7d",
+        "insurance": "Tennessee insurance (law OR bill OR legislature OR commissioner OR rates OR rule) when:7d"
+      },
+      "AL": {
+        "employment": "Alabama (employment OR employers OR workers OR wage OR \"workers' compensation\" OR \"non-compete\") (law OR bill OR legislature OR rule OR ruling) when:7d",
+        "construction": "Alabama (construction OR contractors OR \"building code\" OR \"public works\") (law OR bill OR legislature OR rule OR ruling OR permit) when:7d",
+        "insurance": "Alabama insurance (law OR bill OR legislature OR commissioner OR rates OR rule OR fortified) when:7d"
+      },
+      "MS": {
+        "employment": "Mississippi (employment OR employers OR workers OR wage OR \"workers' compensation\" OR \"non-compete\") (law OR bill OR legislature OR rule OR ruling) when:7d",
+        "construction": "Mississippi (construction OR contractors OR \"building code\" OR \"public works\") (law OR bill OR legislature OR rule OR ruling OR permit) when:7d",
+        "insurance": "Mississippi insurance (law OR bill OR legislature OR commissioner OR rates OR rule) when:7d"
+      }
+    },
+
+    "trade_feeds": [
+      {"name": "Insurance Journal (South Central)", "url": "https://www.insurancejournal.com/rss/news/southcentral/", "topic": "insurance", "lean": "Trade"},
+      {"name": "Insurance Journal (Southeast)", "url": "https://www.insurancejournal.com/rss/news/southeast/", "topic": "insurance", "lean": "Trade"},
+      {"name": "Insurance Journal (National)", "url": "https://www.insurancejournal.com/rss/news/national/", "topic": "insurance", "lean": "Trade"},
+      {"name": "Construction Dive", "url": "https://www.constructiondive.com/feeds/news/", "topic": "construction", "lean": "Trade"},
+      {"name": "HR Dive", "url": "https://www.hrdive.com/feeds/news/", "topic": "employment", "lean": "Trade"}
+    ],
+
+    "classifier": {
+      "change_keywords": [" law", " laws", " bill", "legislat", " rule", "regulat", "ruling", "court", "statute",
+                          "ordinance", "signed", "takes effect", "mandate", "compliance", "commissioner",
+                          "lawmakers", "executive order", "nlrb", "osha", "eeoc", "lawsuit", "rate filing", "rate increase",
+                          "judge", "requirement", "minimum wage", "settle", "act ", "permit", " dol ", "legal", "proposal", "proposed"],
+      "require_change_for_topics": ["employment", "construction"],
+      "topic_keywords": {
+        "employment": ["employ", "worker", "workplace", "wage", "overtime", "labor", "union", "nlrb", "eeoc", "osha",
+                       "discriminat", "non-compete", "noncompete", "unemployment", "workers' comp", "workers comp",
+                       "workforce", "hiring", "h-1b", "paid leave", "family leave", "independent contractor", "retaliat",
+                       "harass", "apprentice", "e-verify", "401(k)", "pension", "fiduciary", "jobs", "staff"],
+        "construction": ["construction", "contractor", "builder", "building code", "davis-bacon", "prevailing wage",
+                         "public works", "infrastructure", "permitting", "lien", "licensing board", "roofing", "fortified",
+                         "highway", "bridge", "building permit", "zoning"],
+        "insurance": ["insur", "premium", "underwrit", "policyholder", "flood", "nfip", "fortified", "reinsur",
+                      "citizens property", "workers' comp", "workers comp", "bad faith", "tort reform", "judicial hellhole",
+                      "claims", "adjuster"]
+      },
+      "exclude_keywords": ["medicare", "medicaid", "novelty lighter", "ms now", "ms. magazine", "tamil nadu", " tn govt",
+                           "rates as of", "which is best", "cheapest car insurance", "best car insurance",
+                           "deposit insurance", "insured status", "national service life", "arson"],
+      "jurisdiction_keywords": {
+        "LA": ["louisiana", "new orleans", "baton rouge", "lafayette, la", "shreveport", " la. "],
+        "US": ["federal", "congress", "osha", "nlrb", "eeoc", "department of labor", " dol ", "supreme court",
+               "white house", "fema", "nfip", "treasury", "administration", "senate", " house ", "trump", " u.s.",
+               " us senate", " us house", " us labor", "nationwide", "executive order", "fifth circuit", "5th circuit", "h-1b"],
+        "TN": ["tennessee", "nashville", "memphis", "knoxville", "chattanooga"],
+        "AL": ["alabama", "birmingham", "montgomery, ala", "mobile, ala", "huntsville"],
+        "MS": ["mississippi", "jackson, miss", "gulfport", "biloxi"]
+      }
+    },
+
+    "federal_register": [
+      {"name": "Federal Register · Employment", "topic": "employment",
+       "agencies": ["labor-department", "equal-employment-opportunity-commission", "national-labor-relations-board"],
+       "types": ["RULE", "PRORULE"]},
+      {"name": "Federal Register · Construction", "topic": "construction", "title_filter": true,
+       "term": "construction | contractor | contractors | \"Davis-Bacon\" | \"building code\"", "types": ["RULE", "PRORULE"]},
+      {"name": "Federal Register · Insurance", "topic": "insurance", "title_filter": true,
+       "term": "\"flood insurance\" | \"Federal Insurance Office\" | \"workers' compensation\" | \"terrorism risk insurance\" | insurance",
+       "types": ["RULE", "PRORULE"]}
+    ],
+
+    "legiscan_queries": {
+      "employment": "employment OR wage OR \"workers compensation\" OR employer OR labor",
+      "construction": "construction OR contractor OR \"building code\" OR \"public works\"",
+      "insurance": "insurance OR insurer"
+    }
+  },
+
+  "blocked_outlets": [".co.id", ".id/", "wisevoter", "newsbreak", "insurify", "lendingtree", "worldatlas", "traders union",
+                      "peradaban", "beritajejaring", "nacionale", "taxguru", "big news network", "the mary sue",
+                      "real estate", "paycor", "economic innovation group"],
+
+  "outlet_leans": {
+    "The Hayride": "Right", "KLFY": "Local", "WAFB": "Local", "KPLC": "Local", "KSLA": "Local",
+    "Associated Press": "Lean Left", "AP News": "Lean Left", "Reuters": "Center", "NPR": "Lean Left",
+    "CNN": "Left", "MSNBC": "Left", "HuffPost": "Left", "Vox": "Left", "The Atlantic": "Left", "The Daily Beast": "Left",
+    "Slate": "Left", "Mother Jones": "Left", "The Intercept": "Left",
+    "The New York Times": "Lean Left", "The Washington Post": "Lean Left", "USA Today": "Lean Left", "USA TODAY": "Lean Left",
+    "NBC News": "Lean Left", "ABC News": "Lean Left", "CBS News": "Lean Left", "Politico": "Lean Left", "POLITICO": "Lean Left",
+    "Axios": "Lean Left", "Bloomberg": "Lean Left", "Bloomberg.com": "Lean Left", "CNBC": "Lean Left", "Time": "Lean Left", "TIME": "Lean Left",
+    "Yahoo News": "Lean Left", "Yahoo": "Lean Left", "The Guardian": "Lean Left", "Al Jazeera": "Lean Left", "Al Jazeera English": "Lean Left",
+    "Los Angeles Times": "Lean Left", "PBS": "Lean Left", "PBS News": "Lean Left", "Business Insider": "Lean Left",
+    "The Hill": "Center", "Wall Street Journal": "Center", "The Wall Street Journal": "Center", "WSJ": "Center",
+    "BBC": "Center", "BBC.com": "Center", "BBC News": "Center", "Forbes": "Center", "Newsweek": "Center",
+    "NewsNation": "Center", "Christian Science Monitor": "Center", "The Christian Science Monitor": "Center",
+    "Deutsche Welle": "Center", "DW": "Center", "France 24": "Center", "Japan Times": "Center", "The Japan Times": "Center",
+    "Deseret News": "Center", "Financial Times": "Center", "The Economist": "Lean Left", "Axios Local": "Center",
+    "New York Post": "Lean Right", "Washington Examiner": "Lean Right", "The Washington Times": "Lean Right",
+    "Washington Times": "Lean Right", "Reason": "Lean Right", "The Dispatch": "Lean Right", "Fox Business": "Lean Right",
+    "RealClearPolitics": "Lean Right", "The Free Press": "Lean Right", "Washington Free Beacon": "Right",
+    "Fox News": "Right", "Breitbart": "Right", "Breitbart News": "Right", "The Daily Wire": "Right", "Daily Wire": "Right",
+    "Newsmax": "Right", "National Review": "Right", "The Federalist": "Right", "Daily Caller": "Right", "The Daily Caller": "Right",
+    "The Blaze": "Right", "TheBlaze": "Right", "The Epoch Times": "Right", "OAN": "Right", "One America News Network": "Right",
+    "Louisiana Illuminator": "Lean Left", "The Center Square": "Lean Right", "Tennessee Lookout": "Lean Left",
+    "Alabama Reflector": "Lean Left", "Mississippi Today": "Lean Left", "Mississippi Free Press": "Lean Left",
+    "Yellowhammer News": "Right", "1819 News": "Right", "The Tennessee Star": "Right", "Y'all Politics": "Lean Right",
+    "Verite News": "Lean Left", "The Lens": "Lean Left",
+    "WWL-TV": "Local", "WWLTV.com": "Local", "WDSU": "Local", "WDSU New Orleans": "Local", "FOX 8 Local First": "Local",
+    "Fox 8 Live": "Local", "fox8live.com": "Local", "WGNO": "Local", "NOLA.com": "Local", "The Times-Picayune": "Local",
+    "The Advocate": "Local", "WWNO": "Local", "Gambit": "Local", "BRProud.com": "Local", "WAFB": "Local", "KATC": "Local",
+    "KPLC": "Local", "KSLA": "Local", "Louisiana Radio Network": "Center", "Biz New Orleans": "Local", "New Orleans CityBusiness": "Local",
+    "AL.com": "Local", "The Tennessean": "Local", "Tennessean": "Local", "Clarion Ledger": "Local", "WLBT": "Local", "WKRN": "Local",
+    "Insurance Journal": "Trade", "Claims Journal": "Trade", "Construction Dive": "Trade", "HR Dive": "Trade",
+    "ENR": "Trade", "JD Supra": "Trade", "National Law Review": "Trade", "The National Law Review": "Trade",
+    "Lexology": "Trade", "SHRM": "Trade", "Law360": "Trade", "Bloomberg Law": "Trade", "Reuters Legal": "Trade",
+    "Business Insurance": "Trade", "Artemis.bm": "Trade", "Reinsurance News": "Trade"
+  }
+}
